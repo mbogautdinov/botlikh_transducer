@@ -1,0 +1,60 @@
+Alphabet
+    >:>
+    %{A%}:а %{A%}:о
+    %{M%}:0
+    %{Km%}:0 %{Kf%}:0 %{Kn%}:0 %{Kp%}:0
+    %{CM%}:в %{CM%}:й %{CM%}:б %{CM%}:р
+    %{CMn%}:в %{CMn%}:й %{CMn%}:м %{CMn%}:н
+    а:а о:о е:е и:и у:у э:э ы:ы ю:ю я:я
+    у:и
+    б:б в:в й:й р:р м:м н:н й:0
+    I:I I:Ӏ I:ӏ I:1
+    ᴴ:ᴴ ᴴ:н ᴴ:0 ;
+
+Sets
+
+Vowel = а е и о у э ы ю я ;
+
+Rules
+
+"-а- of the past participle, the future and the present participle is -о- before the masculine marker: игьо(в), игьикIо(в)"
+%{A%}:о <=> _ >:> %{M%}:0 ;
+
+"Class marker, masculine: в"
+%{CM%}:в <=> %{Km%}:0 ?* _ ;
+
+"Class marker, feminine: й"
+%{CM%}:й <=> %{Kf%}:0 ?* _ ;
+
+"Class marker, neuter and inanimate plural: б"
+%{CM%}:б <=> %{Kn%}:0 ?* _ ;
+
+"Class marker, human plural: р"
+%{CM%}:р <=> %{Kp%}:0 ?* _ ;
+
+"Nasal stem, masculine: в"
+%{CMn%}:в <=> %{Km%}:0 ?* _ ;
+
+"Nasal stem, feminine: й"
+%{CMn%}:й <=> %{Kf%}:0 ?* _ ;
+
+"Nasal stem, neuter and inanimate plural: м (AV2024 2.5)"
+%{CMn%}:м <=> %{Kn%}:0 ?* _ ;
+
+"Nasal stem, human plural: н (AV2024 2.5)"
+%{CMn%}:н <=> %{Kp%}:0 ?* _ ;
+
+"After м-, н- the nasal vowel loses its nasality (AV2024 2.5: w-ãʔ-a, m-aʔ-a)"
+ᴴ:0 <=> [ %{CMn%}:м | %{CMn%}:н ] Vowel _ ;
+
+"The stem vowel у is и after the feminine marker: букIи - йикIи, букки - йикки, буххи - йиххи (SA2012, AV2024 2.5)"
+у:и <=> [ %{CM%}:й | %{CMn%}:й ] _ ;
+
+"Masdar: the -й of an infinitive in -уй is lost before -р (AA2019: шаналакуй - шаналакур)"
+й:0 <=> у _ >:> р ;
+
+"Palochka: the lexicon has I, the surface has I, Ӏ, ӏ or 1"
+I:Ӏ => _ ;
+
+"Nasal: the lexicon has ᴴ, the surface has ᴴ or н"
+ᴴ:н => _ ;

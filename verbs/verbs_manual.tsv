@@ -1,0 +1,12 @@
+action	lemma	kind	cls	form_type	ending	note
+drop	байбихьи	simple				not a verb of its own: the non-inflecting part of the compound verb байбихьи игьи (SA2012); moved to invariables (pos V)
+form	икки	simple		imp	а	corpus: икка give-imp
+form	цIимди	simple		imp	а	corpus: цӏимда save-imp
+form	чанчи	simple		imp	а	corpus: чанча care_for-imp
+form	макIкIуй	simple		imp	а	corpus: макӏкӏваха sew-imp=ptc
+form	анхуй	simple		aor	а	corpus: анхва boil-cvb
+form	миси	simple	nasal	aor	а	corpus: миса find-aor
+form	булIи	simple	oral	aor	у	corpus: булӏу n-finish-aor, рулӏу an.pl-finish-aor
+form	булIи	simple	oral	imp	и	corpus: вулӏи m-finish-imp
+form	иди	causative		caus_aor	о	corpus: идо love-caus.aor
+form	тIибди	causative		caus_aor	о	corpus: тӏибдо pack_tight-caus.cvb

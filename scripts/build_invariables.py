@@ -22,7 +22,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 INV = ROOT / "invariables"
-LEXNAME = {"ADV": "Adv", "POSTP": "Postp", "PTCL": "Ptcl", "CONJ": "Conj", "INTJ": "Intj", "ONOM": "Onom"}
+# V: the non-inflecting part of a compound verb (байбихьи in байбихьи игьи 'начинать'), see invariables_manual.tsv
+LEXNAME = {"ADV": "Adv", "POSTP": "Postp", "PTCL": "Ptcl", "CONJ": "Conj", "INTJ": "Intj", "ONOM": "Onom", "V": "VerbPart"}
 PAL = ["Ӏ", "ӏ", "1"]
 
 

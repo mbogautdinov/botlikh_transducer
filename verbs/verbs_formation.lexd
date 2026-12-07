@@ -1,0 +1,232 @@
+# Verbs: the patterns. Sources: SA2012 pp. 554-556, AA2019 pp. 531-532, Alexeyev & Verhees (draft 2024, AV2024) sections 3.6, 4.4.3.
+# The tags follow the glosses of the spoken corpus (lingconlab.ru/botlikh); where the corpus has no gloss, AV2024.
+# The lexicons (VStem, VInf, VAor ...) are in verbs_lexicon.lexd (scripts/build_verbs.py).
+#
+# Class verbs: the class tag stands before the lemma (<n>>бацIи<V>><aor>), as with the adjectives; the lemma is the
+# class III form. The class marker of the stem is {CM} / {CMn} (nasal stems); the letter is chosen by verbs.twol from
+# the symbol of the tag ({Km} {Kf} {Kn} {Kp}), which is not written.
+#
+# Masdar: inf + -р (SA2012 p. 554-555, AA2019 p. 531), declined as a noun of type I, without an oblique stem:
+# erg, gen, dat (-и / -ий) and the local cases (corpus кIвахIалирчIукула); the super series is not attested.
+# Participles: oblique stems as the adjectives (AA2019 'склоняются как прилагательные'; AV2024 3.6.3): m -о(в)-щу-
+# (SA2012 кIвахIаллъовщуди, малълъовщуб; corpus хадовщуй), f/n -лълъи- (by analogy with the adjectives, not attested
+# for participles), an.pl -л-у- (SA2012 масихалуй); erg, gen, dat only.
+#
+# Optative -ибе / -абу: both suffixes for every verb, because "the same verb stem can take either suffix"
+# (AV2024 3.6.5.2, after SA2012 p. 556).
+#
+# Not analysed: the short progressive converb -а, the local cases of
+# the participles, the oblique forms of the inanimate future participle (-хо-) and its masculine, forms with -ехутIу,
+# -худа, -далъи, -лъаруй.
+
+PATTERNS
+
+VerbNoClass
+VerbClass
+
+PATTERN VerbNoClass
+
+VStem [<V>:] [>:>] Bare
+VStem [<V>:] [>:>] [<pst.ptcp>:{A}] [>:>] PtcpCl
+VStem [<V>:] [>:>] [<pst.ptcp>:{A}] [>:>] PtcpObl
+VAor [<V>:] [>:] AorCvb
+VImp [<V>:] [>:] [<imp>:]
+VInf [<V>:] [>:] [<inf>:]
+VInf [<V>:] [>:>] Msd
+VInf [<V>:] [>:>] Msd [>:>] MsdCase
+VInf [<V>:] [>:>] IsNeg
+VInf [<V>:] [>:>] IsPtcp [>:>] PtcpCl
+VInf [<V>:] [>:>] IsPtcp [>:>] PtcpObl
+VInf [<V>:] [>:>] [<is>><inan.fut.ptcp>:хо] [>:>] PtcpClNoM
+VInf [<V>:] [>:>] IsFut [>:>] PtcpCl
+VLhi [<V>:] [>:] [<inf>:]
+VCaus [<V>:] [>:] [<caus>><inf>:й]
+VCaus [<V>:] [>:] [<caus>:й] [>:>] IsNeg
+VCaus [<V>:] [>:] [<caus>:й] [>:>] IsPtcp [>:>] PtcpCl
+VCaus [<V>:] [>:] [<caus>:й] [>:>] IsPtcp [>:>] PtcpObl
+VCaus [<V>:] [>:] [<caus>:й] [>:>] Msd
+VCaus [<V>:] [>:] [<caus>:й] [>:>] Msd [>:>] MsdCase
+VCaus [<V>:] [>:] [<caus>:] [>:>] CausMsd
+VCaus [<V>:] [>:] [<caus>:] [>:>] CausMsd [>:>] MsdCase
+VCaus [<V>:] [>:] [<caus>:й] [>:>] [<is>><inan.fut.ptcp>:хо] [>:>] PtcpClNoM
+VCaus [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl
+VCaus [<V>:] [>:] [<caus>:] Aux
+VCaus [<V>:] [>:] [<caus>><inf>:й] Aux
+VCausAor [<V>:] [>:] CausAorCvb
+
+# the same with the class prefix; the future (-кIа-CM) agrees with the same noun as the prefix
+PATTERN VerbClass
+
+ClPre [>:] VStemCl [<V>:] [>:>] Bare
+ClPre [>:] VStemCl [<V>:] [>:>] [<pst.ptcp>:{A}] [>:>] PtcpCl
+ClPre [>:] VStemCl [<V>:] [>:>] [<pst.ptcp>:{A}] [>:>] PtcpObl
+ClPre [>:] VAorCl [<V>:] [>:] AorCvb
+ClPre [>:] VImpCl [<V>:] [>:] [<imp>:]
+ClPre [>:] VInfCl [<V>:] [>:] [<inf>:]
+ClPre [>:] VInfCl [<V>:] [>:>] Msd
+ClPre [>:] VInfCl [<V>:] [>:>] Msd [>:>] MsdCase
+ClPre [>:] VInfCl [<V>:] [>:>] IsNeg
+ClPre [>:] VInfCl [<V>:] [>:>] IsPtcp [>:>] PtcpCl
+ClPre [>:] VInfCl [<V>:] [>:>] IsPtcp [>:>] PtcpObl
+ClPre [>:] VInfCl [<V>:] [>:>] [<is>><inan.fut.ptcp>:хо] [>:>] PtcpClNoM
+ClPre[m] [>:] VInfCl [<V>:] [>:>] IsFut [>:>] PtcpCl[m]
+ClPre[f] [>:] VInfCl [<V>:] [>:>] IsFut [>:>] PtcpCl[f]
+ClPre[n] [>:] VInfCl [<V>:] [>:>] IsFut [>:>] PtcpCl[n]
+ClPre[ipl] [>:] VInfCl [<V>:] [>:>] IsFut [>:>] PtcpCl[ipl]
+ClPre[apl] [>:] VInfCl [<V>:] [>:>] IsFut [>:>] PtcpCl[apl]
+ClPre [>:] VLhiCl [<V>:] [>:] [<inf>:]
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>><inf>:й]
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsNeg
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsPtcp [>:>] PtcpCl
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsPtcp [>:>] PtcpObl
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] Msd
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] Msd [>:>] MsdCase
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:] [>:>] CausMsd
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:] [>:>] CausMsd [>:>] MsdCase
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] [<is>><inan.fut.ptcp>:хо] [>:>] PtcpClNoM
+ClPre[m] [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl[m]
+ClPre[f] [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl[f]
+ClPre[n] [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl[n]
+ClPre[ipl] [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl[ipl]
+ClPre[apl] [>:] VCausCl [<V>:] [>:] [<caus>:й] [>:>] IsFut [>:>] PtcpCl[apl]
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>:] Aux
+ClPre [>:] VCausCl [<V>:] [>:] [<caus>><inf>:й] Aux
+ClPre [>:] VCausAorCl [<V>:] [>:] CausAorCvb
+
+# class prefix (agreement with the absolutive); the letter is chosen by verbs.twol
+LEXICON ClPre
+<m>:{Km}[m]
+<f>:{Kf}[f]
+<n>:{Kn}[n]
+<inan.pl>:{Kn}[ipl]
+<an.pl>:{Kp}[apl]
+
+# class suffix of the participles and of the future (agreement with the head / the absolutive):
+# -а- + -в is -о(в) (AV2024 2.5: ih-i-k'o-(w)), {A} becomes о before {M}
+LEXICON PtcpCl
+<m>:{M}в[m]
+<m>:{M}[m]
+<f>:й[f]
+<n>:б[n]
+<inan.pl>:б[ipl]
+<an.pl>:л[apl]
+
+# the inanimate future participle -хо-: the masculine is not attested
+LEXICON PtcpClNoM
+<f>:й
+<n>:б
+<inan.pl>:б
+<an.pl>:л
+
+# forms of the bare stem
+LEXICON Bare
+<hab>:е                  # habitual (общее время)                 игье
+<hab>><neg>:евчIи        # negative habitual                       игьевчIи
+<prog>:ата               # progressive converb                     игьата
+<cond>:ала               # conditional                             игьала
+<proh>:абасси            # prohibitive                             игьабасси
+<th>><temp>:аруди        # temporal converb 'когда' (AV2024 4.4.3; corpus th-temp)  булIаруди
+<simil>:ерхи             # similative converb (AV2024 4.4.3)     букIерхи
+<opt>:ибе                # optative (AV2024 3.6.5.2)              мисибе (corpus find-opt)
+<opt>:абу                # optative (AV2024 3.6.5.2)              буккабу (corpus n-turn_out_to_be-opt)
+
+# the aorist and the general converb have the same form (AV2024 table 8): both analyses, the choice is left to CG
+LEXICON AorCvb
+<aor>:
+<cvb>:
+
+LEXICON CausAorCvb
+<caus.aor>:
+<caus.cvb>:
+
+# forms of the infinitive stem; masdar: -уй loses -й before -р (AA2019: шаналакуй - шаналакур), see verbs.twol
+LEXICON Msd
+<is>><msd>:р
+
+# masdar of the causative: -а-й-р (AA2019 булIайр, хъупайр) and -а-р (corpus мицIцI-а-р become_tasty-caus-msd)
+LEXICON CausMsd
+<msd>:р
+
+# cases of the masdar: the stem does not change (SA2012 p. 554: гьингъвирди, гьингъвирлъи, гьингъвири(й))
+PATTERN MsdCase
+MsdCore
+MsdLoc
+MsdLoc [>:>] MsdEl
+MsdLat
+
+LEXICON MsdCore
+<erg>:ди
+<gen>:лъи
+<dat>:и
+<dat>:ий
+
+# the local cases as in the noun module (nouns/nouns_formation.lexd, LocBase / LocLat / El)
+LEXICON MsdLoc
+<cont>:чIу
+<apud>:хе
+<apud>:хи
+<apud>:хъе
+<apud>:хъи
+<in>:лъи
+<in>:лълъу
+<in>:лIи
+<sub>:кьи
+
+LEXICON MsdLat
+<apud.lat>:ха
+<apud.lat>:хъа
+<in.lat>:лъа
+<in.lat>:лълъа
+<sub.lat>:кьа
+
+LEXICON MsdEl
+<el>:ку
+<el>:ру
+
+# oblique stems of the participles; {A} of the participle suffix is о before {M} (-о-щу-, -ов-щу-)
+PATTERN PtcpObl
+[<m.obl>:{M}щу] [>:>] PtcpCase
+[<m.obl>:{M}вщу] [>:>] PtcpCase
+[<nm.obl>:лълъи] [>:>] PtcpCaseNm
+[<nm.obl>><gen>:лъилъи]
+[<an.pl>><pl.obl>:лу] [>:>] PtcpCase
+
+LEXICON PtcpCase
+<erg>:ди
+<dat>:й
+<gen>:б
+
+LEXICON PtcpCaseNm
+<erg>:ди
+<dat>:й
+
+LEXICON IsNeg
+<is>><neg.aor>:чIа       # negative aorist                         игьичIа
+<is>><neg.cvb>:чIа       # negative converb (same form)            игьичIа
+<is>><neg.prog>:чIада    # negative progressive converb            игьичIада
+<is>><neg.cond>:чIала    # negative conditional (corpus мисичIала)
+
+# participles: present (inanimate -ха-, animate -лъа-), future animate -лъа-, negative
+LEXICON IsPtcp
+<is>><inan.prs.ptcp>:х{A}
+<is>><an.prs.ptcp>:лъ{A}
+<is>><an.fut.ptcp>:лъ{A}
+<is>><neg.pst.ptcp>:чI{A}
+<is>><inan>><is>><neg.prs.ptcp>:хичI{A}
+<is>><an>><is>><neg.prs.ptcp>:лъичI{A}
+
+# future -кIа-CM and its negation -(в)чIа-CM (AV2024 table 8)
+LEXICON IsFut
+<is>><fut>:кI{A}
+<is>><neg.fut>:чI{A}
+<is>><neg.fut>:вчI{A}
+
+# the auxiliary малигь- / мал- after the causative, written together with it (corpus: щард-а=мал-е, гьибцI-а-й=мал-е)
+LEXICON Aux
+=<aux>><hab>:мале
+=<aux>><hab>:малигье
+=<aux>><aor>:малигьу
+=<aux>><cvb>:малигьу
+=<aux>><aor>:мало
+=<aux>><cvb>:мало
+=<aux>><imp>:мала

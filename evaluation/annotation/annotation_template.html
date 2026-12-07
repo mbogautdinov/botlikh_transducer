@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root {
+  --scale: 1;
+  --bg: #f7f6f2; --panel: #ffffff; --ink: #1e1e1c; --ink2: #55534e; --muted: #8b8983; --line: #e4e2dc;
+  --focus: rgba(240, 168, 48, .26); --focus-ink: #8a5a00;
+  --tr: rgba(38, 150, 136, .13); --tr-ink: #1d6b61;
+  --pos: rgba(112, 92, 210, .12); --pos-ink: #4c3d9e;
+  --done: rgba(58, 150, 92, .55); --ok: rgba(58, 150, 92, .14);
+  --warn: rgba(214, 120, 40, .16); --warn-ink: #9a4f12;
+  --btn: #efede7; --btn-h: #e5e2da; --accent: #2f6fd0;
+}
+[data-theme="dark"] {
+  --bg: #17181a; --panel: #202124; --ink: #ecebe7; --ink2: #b9b7b1; --muted: #8d8b86; --line: #34353a;
+  --focus: rgba(240, 168, 48, .22); --focus-ink: #f3c56f;
+  --tr: rgba(60, 190, 170, .14); --tr-ink: #8fd9cc;
+  --pos: rgba(150, 130, 255, .16); --pos-ink: #c3b8ff;
+  --done: rgba(90, 200, 120, .6); --ok: rgba(90, 200, 120, .13);
+  --warn: rgba(230, 140, 60, .16); --warn-ink: #f0b37a;
+  --btn: #2b2c30; --btn-h: #35363b; --accent: #78a6ff;
+}
+* { box-sizing: border-box; }
+html { font-size: calc(16px * var(--scale)); }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Segoe UI", system-ui, -apple-system, "Inter", "Helvetica Neue", Arial, sans-serif; line-height: 1.45; }
+button, select, input, textarea { font: inherit; color: inherit; }
+button { background: var(--btn); border: 1px solid var(--line); border-radius: 8px; padding: .35rem .7rem; cursor: pointer; }
+button:hover { background: var(--btn-h); }
+button:disabled { opacity: .45; cursor: default; }
+select, input[type=text], input[type=number], textarea { background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: .3rem .5rem; }
+header { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); padding: .6rem 1.2rem; }
+.row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.title { font-weight: 650; font-size: 1.05rem; margin-right: auto; }
+.title small { color: var(--muted); font-weight: 400; margin-left: .4rem; }
+.prog { display: grid; grid-template-columns: auto 1fr auto; gap: .2rem .6rem; align-items: center; margin-top: .45rem; font-size: .85rem; color: var(--ink2); }
+.bar { height: .45rem; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > div { height: 100%; background: var(--done); border-radius: 99px; transition: width .2s; }
+.ctl { font-size: .85rem; color: var(--ink2); }
+.ctl input[type=number] { width: 3.6rem; }
+.status { font-size: .8rem; color: var(--muted); }
+.status.dirty { color: var(--warn-ink); }
+main { max-width: 1180px; margin: 0 auto; padding: 1rem 1.2rem 3rem; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.2rem; margin-bottom: 1rem; }
+.label { font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: .5rem; }
+.sent { display: flex; flex-wrap: wrap; gap: .5rem .25rem; align-items: flex-start; }
+.w { display: flex; flex-direction: column; align-items: flex-start; gap: .15rem; padding: .25rem .4rem; border-radius: 8px; cursor: pointer; border-bottom: 2px solid transparent; max-width: 15rem; }
+.w:hover { background: var(--btn); }
+.w.cur { background: var(--focus); }
+.w.done { border-bottom-color: var(--done); }
+.w .f { font-size: 1.12rem; font-weight: 550; }
+.w .t { font-size: .78rem; color: var(--tr-ink); background: var(--tr); border-radius: 5px; padding: 0 .3rem; }
+.w .t.none { background: none; color: var(--muted); }
+.punct { font-size: 1.12rem; padding-top: .25rem; color: var(--ink2); }
+.badges { display: flex; flex-wrap: wrap; gap: .2rem; }
+.b { font-size: .7rem; color: var(--pos-ink); background: var(--pos); border-radius: 5px; padding: 0 .3rem; }
+.ru { margin-top: .9rem; padding-top: .7rem; border-top: 1px dashed var(--line); color: var(--ink2); }
+.word-head { display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+.word-head .big { font-size: 2rem; font-weight: 650; background: var(--focus); color: var(--ink); border-radius: 10px; padding: 0 .6rem; }
+.word-head .meta { color: var(--muted); font-size: .85rem; }
+.roots { display: flex; flex-wrap: wrap; gap: .3rem; }
+.roots .t { font-size: .9rem; color: var(--tr-ink); background: var(--tr); border-radius: 6px; padding: .05rem .45rem; }
+.an { display: grid; grid-template-columns: 1.6rem 1.4rem 1fr auto; gap: .2rem .6rem; align-items: center; padding: .45rem .5rem; border-radius: 9px; }
+.an:hover { background: var(--btn); }
+.an.ok { background: var(--ok); }
+.an.flag { box-shadow: inset 3px 0 0 var(--warn-ink); }
+.an input[type=checkbox], .none input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--accent); cursor: pointer; }
+.an .n { color: var(--muted); font-size: .8rem; text-align: right; }
+.gl { font-size: 1.05rem; }
+.gl .lm { font-weight: 600; }
+.gl .gr { font-variant: small-caps; text-transform: lowercase; letter-spacing: .04em; }
+.gl .sp { color: var(--muted); padding: 0 .05rem; }
+.an .sub { grid-column: 3; display: flex; gap: .4rem; align-items: center; flex-wrap: wrap; font-size: .82rem; color: var(--ink2); }
+.an .sub .t { color: var(--tr-ink); }
+.an select { font-size: .82rem; grid-row: span 2; }
+.none { display: flex; align-items: center; gap: .6rem; padding: .6rem .5rem; margin-top: .4rem; border-top: 1px solid var(--line); }
+.none.on { background: var(--warn); border-radius: 9px; }
+.fix { display: none; margin: .3rem 0 0 2.3rem; }
+.fix.on { display: block; }
+.fix input { width: 100%; }
+.fix input::placeholder { color: var(--muted); opacity: .6; }
+.hint { font-size: .78rem; color: var(--muted); margin-top: .35rem; }
+.hint code { font-family: inherit; background: var(--btn); border-radius: 4px; padding: 0 .25rem; color: var(--ink2); }
+.comment { margin-top: .7rem; }
+.comment textarea { width: 100%; min-height: 2.4rem; resize: vertical; }
+.empty { color: var(--muted); font-style: italic; padding: .4rem .5rem; }
+.nav { display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.nav .grp { display: flex; gap: .6rem; }
+.keys { font-size: .78rem; color: var(--muted); margin-top: .6rem; }
+kbd { font-family: inherit; font-size: .75rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 .3rem; background: var(--panel); }
+.note { font-size: .8rem; color: var(--warn-ink); }
+#mini { display: none; }
+body.compact header { display: none; }
+body.compact #mini { display: flex; }
+body.compact #sentcard { position: sticky; top: 0; z-index: 5; box-shadow: 0 6px 18px rgba(0,0,0,.08); max-height: 60vh; overflow-y: auto; }
+body.compact main { padding-top: .4rem; }
+</style>
+</head>
+<body>
+<header>
+  <div class="row">
+    <div class="title" id="title"></div>
+    <span class="ctl">Масштаб <button id="zm" title="Уменьшить">−</button> <span id="zv">100%</span> <button id="zp" title="Увеличить">+</button></span>
+    <button id="theme" title="Тёмная / светлая тема">Тёмная тема</button>
+    <button id="hidehead" title="Скрыть шапку: сверху будет закреплено предложение">Скрыть шапку</button>
+  </div>
+  <div class="row" style="margin-top:.45rem">
+    <span class="ctl">Таблица:</span>
+    <button id="fnew" title="Создать новый файл разметки (CSV)">Новый файл…</button>
+    <button id="fopen" title="Открыть файл разметки и продолжить">Открыть файл…</button>
+    <button id="fsave" title="Записать в файл сейчас (Ctrl+S)">Сохранить</button>
+    <button id="fdl" title="Скачать таблицу (если браузер не умеет писать в файл)">Скачать CSV</button>
+    <span class="ctl">запись в файл каждые <input type="number" id="every" min="1" max="200" value="5"> слов</span>
+    <span class="status" id="status"></span>
+  </div>
+  <div class="prog">
+    <span>Слова</span><div class="bar"><div id="pw"></div></div><span id="pwt"></span>
+    <span>Предложения</span><div class="bar"><div id="ps"></div></div><span id="pst"></span>
+  </div>
+</header>
+<main>
+  <section class="card" id="sentcard">
+    <div class="row" style="justify-content:space-between"><div class="label" id="slabel"></div><span class="row" id="mini"><span class="ctl" id="minip"></span><button id="showhead" title="Показать шапку">Показать шапку</button></span></div>
+    <div class="sent" id="sent"></div>
+    <div class="ru" id="ru"></div>
+  </section>
+  <section class="card">
+    <div class="word-head">
+      <span class="big" id="wform"></span>
+      <span class="roots" id="wroots"></span>
+      <span class="meta" id="wmeta"></span>
+    </div>
+    <div id="ans"></div>
+    <label class="none" id="nonebox"><input type="checkbox" id="none"> <span><b>Ни один разбор не подходит</b> <span class="meta">(или разборов нет)</span></span></label>
+    <div class="fix" id="fix"><input type="text" id="fixtext" placeholder="например: <n>>бацIи<V>><is>><inan.prs.ptcp>><n>   (бацӏихаб)">
+      <div class="hint">Формат как у трансдьюсера: классный показатель, лемма в форме словаря, часть речи, затем теги через <code>&gt;</code>, клитики через <code>=</code>: <code>&lt;f&gt;&gt;букки&lt;V&gt;&gt;&lt;cond&gt;=&lt;add&gt;</code>, <code>хъуча&lt;N&gt;&gt;&lt;erg&gt;</code>, <code>ден&lt;PRON&gt;&lt;I&gt;=&lt;add&gt;</code>. Теги — как в глоссах корпуса. Если леммы в словарях нет или формат неясен, можно записать глоссу как в корпусе: <code>n-reach-is-inan.prs.ptcp-n</code>.</div></div>
+    <div class="comment"><textarea id="comment" placeholder="Комментарий к слову (необязательно)"></textarea></div>
+  </section>
+  <section class="nav">
+    <div class="grp"><button id="ps_prev">← Предыдущее предложение</button><button id="w_prev">‹ Предыдущее слово</button></div>
+    <div class="grp"><button id="w_next">Следующее слово ›</button><button id="ps_next">Следующее предложение →</button></div>
+  </section>
+  <div class="keys"><kbd>←</kbd> <kbd>→</kbd> слово, <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> предложение, <kbd>Enter</kbd> следующее слово, <kbd>1</kbd>…<kbd>9</kbd> отметить разбор, <kbd>0</kbd> «ни один не подходит», <kbd>Ctrl</kbd>+<kbd>S</kbd> записать в файл. Отметка ставится, только если разбор точно верен; неотмеченный разбор считается неверным.</div>
+  <div class="note" id="apinote"></div>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const STATUSES = ["", "не уверен", "перепроверить", "спросить специалиста", "расхождение конвенций"];
+const KEY = "botlikh_annotation_" + DATA.text_id;
+const SKEY = "botlikh_annotation_settings";
+const $ = id => document.getElementById(id);
+
+// ---- tokens: flat list of (sentence index, piece index)
+const TOK = [];
+DATA.sentences.forEach((s, si) => s.pieces.forEach((p, pi) => { if (p.token) TOK.push({ si, pi, nr: s.nr, tn: p.token, form: p.form, surface: p.text }); }));
+const tkey = t => t.nr + ":" + t.tn;
+
+// ---- state: marks per token
+let st = { pos: 0, marks: {} };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.marks) st = s; } catch (e) {}
+let settings = { scale: 1, theme: "light", every: 5 };
+try { Object.assign(settings, JSON.parse(localStorage.getItem(SKEY) || "{}")); } catch (e) {}
+let fileHandle = null, sinceSave = 0, dirtyFile = false;
+
+function mark(t) { const k = tkey(t); if (!st.marks[k]) st.marks[k] = { ok: [], status: {}, none: false, fix: "", comment: "" }; return st.marks[k]; }
+function isDone(t) {
+  const m = st.marks[tkey(t)]; if (!m) return false;
+  return m.ok.length > 0 || m.none || Object.values(m.status).some(Boolean) || !!m.fix;
+}
+function persist(touched) {
+  st.updated = new Date().toISOString();
+  localStorage.setItem(KEY, JSON.stringify(st));
+  if (touched) { mark(TOK[st.pos]).t = st.updated; dirtyFile = true; sinceSave++; if (fileHandle && sinceSave >= settings.every) writeFile(); }
+  showStatus();
+}
+function saveSettings() { localStorage.setItem(SKEY, JSON.stringify(settings)); }
+
+// ---- rendering
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function glossHTML(a) {
+  return a.parts.map(([x, k]) => k === "lemma" ? `<span class="lm">${esc(x)}</span>` : k === "gram" ? `<span class="gr">${esc(x)}</span>` : `<span class="sp">${esc(x)}</span>`).join("");
+}
+function rootsOf(form) {
+  const an = DATA.words[form] || [], seen = new Map();
+  an.forEach(a => { if (a.lemma) { const k = a.lemma + "|" + a.tr; if (!seen.has(k)) seen.set(k, { lemma: a.lemma, tr: a.tr, pos: a.pos_ru }); } });
+  return [...seen.values()];
+}
+function posOf(form) { return [...new Set((DATA.words[form] || []).map(a => a.pos_ru).filter(Boolean))]; }
+
+function renderSentence() {
+  const t = TOK[st.pos], s = DATA.sentences[t.si];
+  $("slabel").textContent = `Предложение ${t.si + 1} из ${DATA.sentences.length}`;
+  const box = $("sent"); box.innerHTML = "";
+  s.pieces.forEach((p, pi) => {
+    if (!p.token) { if (p.text.trim()) { const sp = document.createElement("span"); sp.className = "punct"; sp.textContent = p.text.trim(); box.appendChild(sp); } return; }
+    const idx = TOK.findIndex(x => x.si === t.si && x.pi === pi);
+    const tok = TOK[idx];
+    const div = document.createElement("div");
+    div.className = "w" + (idx === st.pos ? " cur" : "") + (isDone(tok) ? " done" : "");
+    const roots = rootsOf(p.form).map(r => (r.tr || "").split("; ")[0]).filter(Boolean);
+    const trs = [...new Set(roots)].slice(0, 3).join(" / ");
+    div.innerHTML = `<span class="f">${esc(p.text)}</span>` +
+      (trs ? `<span class="t">${esc(trs)}</span>` : `<span class="t none">${(DATA.words[p.form] || []).length ? "—" : "нет разбора"}</span>`) +
+      `<span class="badges">${posOf(p.form).map(x => `<span class="b">${esc(x)}</span>`).join("")}</span>`;
+    div.onclick = () => go(idx);
+    box.appendChild(div);
+  });
+  $("ru").textContent = s.ru;
+}
+
+function renderWord() {
+  const t = TOK[st.pos], an = DATA.words[t.form] || [], m = st.marks[tkey(t)] || { ok: [], status: {}, none: false, fix: "", comment: "" };
+  $("wform").textContent = t.surface;
+  $("wmeta").textContent = `слово ${t.tn} в предложении · ${an.length} ${plural(an.length, "разбор", "разбора", "разборов")}` + (t.form !== t.surface ? ` · ищется как «${t.form}»` : "");
+  $("wroots").innerHTML = rootsOf(t.form).map(r => `<span class="t">${esc(r.lemma)}${r.tr ? " — " + esc(r.tr) : ""}</span>`).join("");
+  const box = $("ans"); box.innerHTML = "";
+  if (!an.length) box.innerHTML = `<div class="empty">Трансдьюсер не даёт разборов этой формы.</div>`;
+  an.forEach((a, i) => {
+    const row = document.createElement("div");
+    const ok = m.ok.includes(a.raw), stt = m.status[a.raw] || "";
+    row.className = "an" + (ok ? " ok" : "") + (stt ? " flag" : "");
+    row.innerHTML = `<input type="checkbox" ${ok ? "checked" : ""} title="Разбор точно верен">` +
+      `<span class="n">${i + 1}</span><span class="gl">${glossHTML(a)}</span>` +
+      `<select title="Дополнительная отметка">${STATUSES.map(x => `<option ${x === stt ? "selected" : ""} value="${esc(x)}">${x || "—"}</option>`).join("")}</select>` +
+      `<span></span><span></span><span class="sub"><span class="b">${esc(a.pos_ru || a.pos)}</span>${a.tr ? `<span class="t">${esc(a.lemma)} — ${esc(a.tr)}</span>` : ""}<span style="color:var(--muted)">${esc(a.raw)}</span></span>`;
+    row.querySelector("input").onchange = e => toggle(a.raw, e.target.checked);
+    row.querySelector("select").onchange = e => { const mm = mark(t); mm.status[a.raw] = e.target.value; if (!e.target.value) delete mm.status[a.raw]; persist(true); renderAll(false); };
+    box.appendChild(row);
+  });
+  $("none").checked = !!m.none;
+  $("nonebox").classList.toggle("on", !!m.none);
+  $("fix").classList.toggle("on", !!m.none || !!m.fix);
+  $("fixtext").value = m.fix || "";
+  $("comment").value = m.comment || "";
+  $("w_prev").disabled = st.pos === 0; $("w_next").disabled = st.pos === TOK.length - 1;
+  $("ps_prev").disabled = TOK[st.pos].si === 0; $("ps_next").disabled = TOK[st.pos].si === DATA.sentences.length - 1;
+}
+
+function renderProgress() {
+  const done = TOK.filter(isDone).length;
+  const sentDone = DATA.sentences.filter((s, si) => TOK.filter(t => t.si === si).every(isDone)).length;
+  $("pw").style.width = (100 * done / TOK.length) + "%"; $("pwt").textContent = `${done} из ${TOK.length} (осталось ${TOK.length - done})`;
+  $("ps").style.width = (100 * sentDone / DATA.sentences.length) + "%"; $("pst").textContent = `${sentDone} из ${DATA.sentences.length} (осталось ${DATA.sentences.length - sentDone})`;
+  $("minip").textContent = `слова ${done}/${TOK.length} · предложения ${sentDone}/${DATA.sentences.length}` + (dirtyFile ? " · есть незаписанные изменения" : "");
+}
+function renderAll(scroll) { renderSentence(); renderWord(); renderProgress(); if (scroll) window.scrollTo({ top: 0 }); }
+function plural(n, a, b, c) { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? a : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? b : c; }
+
+// ---- actions
+function toggle(raw, on) {
+  const m = mark(TOK[st.pos]);
+  m.ok = m.ok.filter(x => x !== raw); if (on) { m.ok.push(raw); m.none = false; }
+  persist(true); renderAll(false);
+}
+function go(i) {
+  const oldSi = TOK[st.pos].si;
+  st.pos = Math.max(0, Math.min(TOK.length - 1, i)); persist(false);
+  if (TOK[st.pos].si !== oldSi && fileHandle && dirtyFile) writeFile();
+  renderAll(false);
+}
+function goSentence(d) {
+  const si = TOK[st.pos].si + d; if (si < 0 || si >= DATA.sentences.length) return;
+  go(TOK.findIndex(t => t.si === si));
+}
+$("w_prev").onclick = () => go(st.pos - 1); $("w_next").onclick = () => go(st.pos + 1);
+$("ps_prev").onclick = () => goSentence(-1); $("ps_next").onclick = () => goSentence(1);
+$("none").onchange = e => { const m = mark(TOK[st.pos]); m.none = e.target.checked; if (m.none) m.ok = []; persist(true); renderAll(false); if (m.none) $("fixtext").focus(); };
+$("fixtext").oninput = e => { mark(TOK[st.pos]).fix = e.target.value; persist(false); dirtyFile = true; showStatus(); };
+$("fixtext").onchange = () => { persist(true); renderProgress(); renderSentence(); };
+$("comment").oninput = e => { mark(TOK[st.pos]).comment = e.target.value; persist(false); dirtyFile = true; showStatus(); };
+$("comment").onchange = () => persist(true);
+
+document.addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); saveNow(); return; }
+  const tag = (document.activeElement || {}).tagName;
+  if (tag === "INPUT" && document.activeElement.type === "text" || tag === "TEXTAREA" || tag === "SELECT") { if (e.key === "Escape") document.activeElement.blur(); return; }
+  if (e.key === "ArrowRight") { e.preventDefault(); e.shiftKey ? goSentence(1) : go(st.pos + 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); e.shiftKey ? goSentence(-1) : go(st.pos - 1); }
+  else if (e.key === "Enter") { e.preventDefault(); go(st.pos + 1); }
+  else if (/^[1-9]$/.test(e.key)) { const an = DATA.words[TOK[st.pos].form] || [], a = an[+e.key - 1]; if (a) toggle(a.raw, !mark(TOK[st.pos]).ok.includes(a.raw)); }
+  else if (e.key === "0") { $("none").checked = !$("none").checked; $("none").onchange({ target: $("none") }); }
+});
+
+// ---- table (CSV, ';', UTF-8 with BOM: opens in Excel with Russian settings)
+const COLS = ["text_id", "sentence_nr", "token_nr", "word", "form", "analysis", "gloss", "pos", "correct", "status", "none_of_these", "correct_analysis", "comment", "updated"];
+function csvCell(v) { v = v == null ? "" : String(v); return /[;"\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+function toCSV() {
+  const lines = [COLS.join(";")];
+  TOK.forEach(t => {
+    const an = DATA.words[t.form] || [], m = st.marks[tkey(t)], done = isDone(t);
+    const base = [DATA.text_id, t.nr, t.tn, t.surface, t.form];
+    const tail = m ? [m.none ? 1 : (done ? 0 : ""), m.fix || "", m.comment || "", m.t || ""] : ["", "", "", ""];
+    if (!an.length) lines.push([...base, "", "", "", "", "", ...tail].map(csvCell).join(";"));
+    an.forEach(a => {
+      const gl = a.parts.map(p => p[0]).join("");
+      const ok = m && m.ok.includes(a.raw) ? 1 : done ? 0 : "";
+      lines.push([...base, a.raw, gl, a.pos, ok, m && m.status[a.raw] || "", ...tail].map(csvCell).join(";"));
+    });
+  });
+  return "﻿" + lines.join("\r\n") + "\r\n";
+}
+function parseCSV(text) {
+  text = text.replace(/^﻿/, ""); const rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === ";") { row.push(cell); cell = ""; }
+    else if (c === "\n") { row.push(cell); rows.push(row); row = []; cell = ""; } else if (c !== "\r") cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function importCSV(text) {
+  const rows = parseCSV(text), h = rows.shift(); if (!h) return 0;
+  const ix = Object.fromEntries(h.map((c, i) => [c, i]));
+  if (!("analysis" in ix) || !("sentence_nr" in ix)) throw new Error("это не таблица разметки");
+  const marks = {}; let n = 0;
+  rows.forEach(r => {
+    if (r.length < h.length || r[ix.text_id] !== DATA.text_id) return;
+    const k = r[ix.sentence_nr] + ":" + r[ix.token_nr];
+    const m = marks[k] || (marks[k] = { ok: [], status: {}, none: false, fix: "", comment: "" });
+    if (r[ix.correct] === "1" && r[ix.analysis]) m.ok.push(r[ix.analysis]);
+    if (r[ix.status] && r[ix.analysis]) m.status[r[ix.analysis]] = r[ix.status];
+    if (r[ix.none_of_these] === "1") m.none = true;
+    if (r[ix.correct_analysis]) m.fix = r[ix.correct_analysis];
+    if (r[ix.comment]) m.comment = r[ix.comment];
+    if (r[ix.updated]) m.t = r[ix.updated];
+    if (r[ix.correct] !== "" || r[ix.none_of_these] !== "") m._seen = true;
+  });
+  Object.entries(marks).forEach(([k, m]) => { if (m._seen || m.fix || m.comment) { delete m._seen; st.marks[k] = m; n++; } });
+  const first = TOK.findIndex(t => !isDone(t)); if (first >= 0) st.pos = first;
+  return n;
+}
+
+// ---- files (File System Access API: Chrome, Edge)
+const FS = "showSaveFilePicker" in window;
+if (!FS) { ["fnew", "fopen"].forEach(id => $(id).style.display = "none"); $("apinote").textContent = "Этот браузер не умеет писать в файл напрямую: отметки хранятся в браузере, таблицу можно скачать кнопкой «Скачать CSV». Для автоматической записи откройте страницу в Chrome или Edge."; }
+const PICK = { types: [{ description: "Таблица разметки (CSV)", accept: { "text/csv": [".csv"] } }] };
+async function writeFile() {
+  if (!fileHandle) return;
+  try { const w = await fileHandle.createWritable(); await w.write(toCSV()); await w.close(); sinceSave = 0; dirtyFile = false; st.lastSave = new Date().toLocaleTimeString(); }
+  catch (e) { $("status").textContent = "Не удалось записать файл: " + e.message; return; }
+  showStatus();
+}
+async function saveNow() { if (fileHandle) await writeFile(); else download(); }
+function download() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([toCSV()], { type: "text/csv" }));
+  a.download = `annotation_${DATA.text_id}.csv`; a.click(); URL.revokeObjectURL(a.href); dirtyFile = false; sinceSave = 0; showStatus();
+}
+$("fnew").onclick = async () => { try { fileHandle = await showSaveFilePicker({ suggestedName: `annotation_${DATA.text_id}.csv`, ...PICK }); await writeFile(); } catch (e) {} };
+$("fopen").onclick = async () => {
+  try {
+    const [h] = await showOpenFilePicker(PICK);
+    const n = importCSV(await (await h.getFile()).text());
+    if ((await h.requestPermission({ mode: "readwrite" })) === "granted") fileHandle = h;
+    persist(false); renderAll(true); $("status").textContent = `Загружено отметок: ${n}.`;
+    setTimeout(showStatus, 2500);
+  } catch (e) { if (e.name !== "AbortError") alert("Не удалось открыть файл: " + e.message); }
+};
+$("fsave").onclick = saveNow; $("fdl").onclick = download;
+function showStatus() {
+  if ($("minip")) renderProgress();
+  const s = $("status");
+  s.className = "status" + (dirtyFile ? " dirty" : "");
+  s.textContent = (fileHandle ? `Файл: ${fileHandle.name}` : "Файл не подключён (отметки хранятся в браузере)") +
+    (dirtyFile ? " · есть незаписанные изменения" : st.lastSave ? ` · записано в ${st.lastSave}` : "");
+}
+window.addEventListener("beforeunload", e => { if (dirtyFile) { e.preventDefault(); e.returnValue = ""; } });
+
+// ---- settings
+function applySettings() {
+  document.body.classList.toggle("compact", !!settings.compact);
+  document.documentElement.style.setProperty("--scale", settings.scale);
+  document.documentElement.dataset.theme = settings.theme;
+  $("zv").textContent = Math.round(settings.scale * 100) + "%";
+  $("theme").textContent = settings.theme === "dark" ? "Светлая тема" : "Тёмная тема";
+  $("every").value = settings.every;
+}
+$("zm").onclick = () => { settings.scale = Math.max(.7, +(settings.scale - .1).toFixed(2)); applySettings(); saveSettings(); };
+$("zp").onclick = () => { settings.scale = Math.min(1.8, +(settings.scale + .1).toFixed(2)); applySettings(); saveSettings(); };
+$("theme").onclick = () => { settings.theme = settings.theme === "dark" ? "light" : "dark"; applySettings(); saveSettings(); };
+$("hidehead").onclick = () => { settings.compact = true; applySettings(); saveSettings(); };
+$("showhead").onclick = () => { settings.compact = false; applySettings(); saveSettings(); };
+$("every").onchange = e => { settings.every = Math.max(1, +e.target.value || 5); saveSettings(); };
+
+$("title").innerHTML = `${esc(DATA.title_ru)}<small>${esc(DATA.title)} · ${esc(DATA.analyzer)}</small>`;
+if (st.pos >= TOK.length) st.pos = 0;
+applySettings(); showStatus(); renderAll(false);
+</script>
+</body>
+</html>

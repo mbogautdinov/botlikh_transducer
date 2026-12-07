@@ -1,0 +1,10 @@
+rule	wrong_removed	correct_removed	examples
+R1b	452	1	гургинаб: гургинаб<ADJ>><inan.pl>
+R2	155	0	
+R3	76	0	
+R4	19	0	
+R5	33	0	
+R6	21	0	
+R7	29	0	
+R8	75	0	
+R9	21	0	

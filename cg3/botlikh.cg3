@@ -1,0 +1,110 @@
+# Botlikh: constraint grammar for disambiguating the output of
+# bot_allclitics_analyzer (VISL CG3).
+#
+# The rules were agreed on 2026-12-07; the reasoning for each rule, with
+# references to the grammar, is in cg3/cg3_rules_proposal.md.
+# AV2024 = Alexeyev & Verhees, A grammar of Botlikh (to appear).
+#
+# Input: the stream that scripts/cg_disambiguate.py builds from hfst-lookup
+# output. Tags: class tags before the lemma have the prefix pfx: (pfx:n),
+# clitic tags have the prefix = (=cop), readings with a clitic carry CLIT,
+# an isolated clitic has the lemma "=". Word-final . ! ? … are separate
+# cohorts tagged PUNCT SENT (QMARK for ?); every sentence ends with the
+# cohort "<¶>" tagged SENT (and QMARK if the sentence is a question).
+#
+# SECTION 1 holds the rules with a grammatical basis and no losses on the
+# corpus. SECTION 2 holds the cautious rules: run
+#     vislcg3 -g cg3/botlikh.cg3 --sections 1
+# (or scripts/cg_disambiguate.py --sections 1) to switch them off.
+
+DELIMITERS = "<¶>" ;
+
+# ---------------------------------------------------------------- sets
+
+LIST SENT = SENT ;
+LIST QMARK = QMARK ;
+LIST CLIT = CLIT ;
+
+LIST CASE = erg gen dat comit apud apud.lat el in in.lat sub sub.lat sup sup.lat cont ;
+LIST INANPL = inan.pl pfx:inan.pl ;
+SET ABSPL = (N pl) - CASE ;                 # plural noun in the absolutive
+
+LIST CQ = =cq =an.cq =inan.cq ;
+LIST QPRON = what who which ;
+# interrogative and indefinite adverbs: lexicon entries glossed
+# где / куда / когда / как / почему / зачем / откуда / сколько / отчего
+LIST INTERROG = "анщиццуб" "бакъабулълъа" "бакъабулълъуку" "букIабхIале" "иддерхи" "ина" "ина-ина"
+    "инабукIалла" "инала" "иналъила" "инахвада" "инахвала" "инахула" "инаххинду" "инда" "индала"
+    "индалъила" "индахвала" "индахула" "инла" "инлабукIалала" "инлада-букIала" "ину" "ину-хвалла"
+    "инубукIалла" "инуку" "инукубукIала" "инукула" "инукулъила" "инукухвала" "инукухваᴴда"
+    "инукухула" "инула" "инуссубхула" "инухвалла" "инухула" "ишта" "иштакъваралла" "иштала"
+    "къварабугъу" "къварала" "къоро" "лълъуеку-хвала" "лълъунчIуку" "лълъунчIукухвала"
+    "лълъуᴴйхвалада" "минццуб" "уда-ара" "цебкIвала" "цебмуса" "чаму" "чамулъила" "чамухула"
+    "чамцIи" "чамцIила" "эб" "эбмусеку" "энв" "эпи" "эпила" "эпилъила" "эпихвала" "эпихула" "эшта"
+    "эшта-букIала" "эштахула" "эштуб" ;
+LIST ISOLATED = "=" ;
+SET CQ-HOST = CQ - INTERROG - QPRON - ISOLATED ;
+
+LIST CVB = cvb caus.cvb neg.cvb ;
+LIST AOR = aor caus.aor neg.aor ;
+SET CVB-BARE = CVB - CLIT ;
+SET AOR-BARE = AOR - CLIT ;
+
+LIST COP-WORD = "<ида>" "<ида́>" ;
+SET IDA = ("ида" PTCL) - CLIT ;
+
+LIST NOMINAL = N ADJ NUM ;
+SET IN-BARE = (in) - CLIT ;
+SET GEN-BARE = (gen) - CLIT ;
+
+SECTION
+
+# R1b. Class n or inan.pl (б-). Inanimate plural agreement needs an
+# absolutive plural controller (AV2024 §3.2.1, table 2; agreement with the
+# absolutive: §4.2.3). If the sentence has no plural noun in the absolutive,
+# remove readings with inan.pl. Every such reading has a twin with n.
+# Animacy is not marked in the lexicon, so any plural noun keeps inan.pl.
+REMOVE:R1b INANPL IF (NOT 0 ABSPL) (NOT *-1 ABSPL) (NOT *1 ABSPL) ;
+
+# R2. =ла: additive or question clitic (cq). Polar questions are marked by
+# =ла (AV2024 §4.3); outside a question, the cq reading is removed unless
+# the host is an interrogative word.
+REMOVE:R2 CQ-HOST IF (NOT *-1 QMARK) (NOT *1 QMARK) ;
+
+# R3. =да on a verb: emphatic (int) or copula. Periphrastic tenses are
+# built with the copula (AV2024 table 9); remove int when the copula
+# reading is there.
+REMOVE:R3 (V =int) IF (0 (V =cop)) ;
+
+# R4. Imperative and optative do not combine with the copula or =да:
+# only converb, infinitive, progressive and participle do (AV2024 table 9).
+REMOVE:R4 (imp =cop) ;
+REMOVE:R4 (imp =int) ;
+REMOVE:R4 (opt =cop) ;
+REMOVE:R4 (opt =int) ;
+
+# R5. A converb clause precedes the main clause (AV2024 §4.4), so the last
+# verb form of a sentence is not a converb when an aorist reading exists.
+REMOVE:R5 CVB-BARE IF (0 AOR-BARE) (1 SENT) ;
+
+# R6. Perfect = converb + copula (AV2024 §2.5, table 9): before the copula,
+# remove the aorist when the converb reading is there.
+REMOVE:R6 (aor =cop) IF (0 (cvb =cop)) ;
+REMOVE:R6 (caus.aor =cop) IF (0 (caus.cvb =cop)) ;
+REMOVE:R6 (neg.aor =cop) IF (0 (neg.cvb =cop)) ;
+REMOVE:R6 AOR-BARE IF (0 CVB-BARE) (1 COP-WORD) ;
+
+# R7. -да is the obligatory numeral suffix (AV2024 §3.5): "numeral stem +
+# =да" is removed when the numeral reading is there.
+REMOVE:R7 (NUM stem) IF (0 (NUM num)) ;
+
+# R8. The free-standing word ида is the copula particle (AV2024 §4.8).
+SELECT:R8 IDA ;
+
+SECTION
+
+# Cautious rules (switched off with --sections 1).
+
+# R9. The genitive precedes its head (AV2024 §4.1.1): -лъи before a word
+# that can only be nominal is the genitive, not the inessive.
+REMOVE:R9 IN-BARE IF (0 GEN-BARE) (1C NOMINAL) ;

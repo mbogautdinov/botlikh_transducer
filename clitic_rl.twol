@@ -1,0 +1,12 @@
+! A final р of the word may become л before the clitic =ла: вукIирла, вукIилла (SA2012, phonetics: рл > лл).
+! The rule is optional: SA2012 and AA2019 also write гъаримирла, бужирла, the corpus has кащирла, тренерла.
+! {CB} is the border of the word and its clitics (Makefile, bot_allclitics_hosts.hfst).
+
+Alphabet
+    %{CB%}:0
+    р:р р:л л:л а:а ;
+
+Rules
+
+"Optional р > л before the clitic =ла"
+р:л => _ %{CB%}:0 л а ;

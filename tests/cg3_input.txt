@@ -1,0 +1,123 @@
+"<гьаб>"
+	"гьаб" PRON dem inan.pl IDX:0
+	"гьаб" PRON dem n IDX:1
+	"гьаб" PTCL IDX:2
+	"гьи" V pst.ptcp inan.pl IDX:3
+	"гьи" V pst.ptcp n IDX:4
+"<ида>"
+	"е" N dat =cop CLIT IDX:0
+	"е" N dat =int CLIT IDX:1
+	"е" N sup.lat =cop CLIT IDX:2
+	"ида" PTCL IDX:3
+"<гъургъулъи>"
+	"гъургъу" N gen IDX:0
+	"гъургъу" N in IDX:1
+"<щикибалъи>"
+	"щикиб" N gen IDX:0
+	"щикиб" N in IDX:1
+"<масихаб>"
+	"маси" V is inan.prs.ptcp inan.pl IDX:0
+	"маси" V is inan.prs.ptcp n IDX:1
+	"масихаб" ADJ inan.pl IDX:2
+	"масихаб" ADJ n IDX:3
+"<индулда>"
+	"гьиб" PRON dem pl.obl gen an.pl =int CLIT IDX:0
+"<макӏилуй>"
+	"макIи" N pl dat IDX:0
+	"макIил" N dat IDX:1
+	"макIилуб" ADJ f IDX:2
+"<¶>"
+	"¶" SENT
+"<цеб>"
+	"цеб" NUM n IDX:0
+"<зивди>"
+	"зив" N sup IDX:0
+	"зивди" N IDX:1
+	"зивди" N dat IDX:2
+"<илуди>"
+	"ила" N erg IDX:0
+"<хадуда>"
+	"хади" V aor =cop CLIT IDX:0
+	"хади" V aor =int CLIT IDX:1
+	"хади" V cvb =cop CLIT IDX:2
+	"хади" V cvb =int CLIT IDX:3
+"<гьулълъихи>"
+	"гьуб" PRON dem nm.obl apud IDX:0
+"<¶>"
+	"¶" SENT
+"<мищайда>"
+	"мищи" pfx:inan.pl V pst.ptcp f =cop CLIT IDX:0
+	"мищи" pfx:inan.pl V pst.ptcp f =int CLIT IDX:1
+	"мищи" pfx:n V pst.ptcp f =cop CLIT IDX:2
+	"мищи" pfx:n V pst.ptcp f =int CLIT IDX:3
+	"мищаб" ADJ f =cop CLIT IDX:4
+	"мищаб" ADJ f =int CLIT IDX:5
+	"мищи" V caus inf =cop CLIT IDX:6
+	"мищи" V caus inf =int CLIT IDX:7
+	"мищи" V pst.ptcp f =cop CLIT IDX:8
+	"мищи" V pst.ptcp f =int CLIT IDX:9
+"<цӏайла>"
+	"цIаб" ADJ f =add CLIT IDX:0
+	"цIаб" ADJ f =cq CLIT IDX:1
+	"цIай" N =add CLIT IDX:2
+	"цIай" N =cq CLIT IDX:3
+	"цIи" V caus inf =add CLIT IDX:4
+	"цIи" V caus inf =cq CLIT IDX:5
+	"цIи" V pst.ptcp f =add CLIT IDX:6
+	"цIи" V pst.ptcp f =cq CLIT IDX:7
+"<¶>"
+	"¶" SENT
+"<ила-има>"
+	"ила-има" N IDX:0
+	"ила-има" N sup.lat IDX:1
+"<гванзо>"
+	"гванзаб" ADJ m IDX:0
+	"гванзи" V pst.ptcp m IDX:1
+	"гванзо" ADV IDX:2
+"<чанча>"
+	"чанчи" V aor IDX:0
+	"чанчи" V cvb IDX:1
+	"чанчи" V imp IDX:2
+"<¶>"
+	"¶" SENT
+"<тӏиндида>"
+	"тIинди" V imp =cop CLIT IDX:0
+	"тIинди" V imp =int CLIT IDX:1
+	"тIинди" V inf =cop CLIT IDX:2
+	"тIинди" V inf =int CLIT IDX:3
+"<гьеа>"
+	"гьеа" ADV IDX:0
+	"гьеа" POSTP IDX:1
+"<урбала>"
+	"урба" N =add CLIT IDX:0
+	"урба" N =cq CLIT IDX:1
+	"урба" N sup.lat =add CLIT IDX:2
+	"урба" N sup.lat =cq CLIT IDX:3
+"<¶>"
+	"¶" SENT
+"<кӏеда>"
+	"кIамцIида" ADV IDX:0
+	"кIеда" NUM stem =cop CLIT IDX:1
+	"кIеда" NUM stem =int CLIT IDX:2
+	"кIеда" NUM num IDX:3
+"<налъичӏуку>"
+	"налъи" N cont el IDX:0
+"<мин>"
+	"мин" PRON you.sg IDX:0
+	"мин" PRON you.sg erg IDX:1
+"<цӏимди>"
+	"цIимди" V imp IDX:0
+	"цIимди" V inf IDX:1
+	"цIими" N sup IDX:2
+"<цеб>"
+	"цеб" NUM n IDX:0
+"<гьебесси>"
+	"гьебесси" N IDX:0
+	"гьебесси" N dat IDX:1
+"<цеб>"
+	"цеб" NUM n IDX:0
+"<кӏвахӏалир>"
+	"кIвахIали" V is msd IDX:0
+	"кIвахIалир" N IDX:1
+"<¶>"
+	"¶" SENT

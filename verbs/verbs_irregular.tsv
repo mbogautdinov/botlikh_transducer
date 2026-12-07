@@ -1,0 +1,18 @@
+verb	dictionary_entries	corpus_form	segmentation	gloss	tokens	problem
+прийти	гьибгъи (SA2012 гьибгъ/и), гьингъви (AA2019), гъи (AA2019)	гьибгъва	гьи(б)гъв-а	come(n)-aor	2	class marker inside the stem (гьи-б-гъв-, гьи-н-гъв-) and labialized stem; the dictionaries give the class forms as three verbs without aorists
+прийти		гьибугъва	гьи(б)угъв-а	come(n)-aor	1	same; one more vowel (-бу-)
+прийти		гьибгъваталу	гьи(б)гъв-а=талу	come(n)-aor=quot	1	same
+прийти		гьибгъваб	гьи(б)гъв-а-б	come(n)-pst.ptcp-n	1	same
+прийти		гьингъва	гьи(н)гъв-а	come(an.pl)-aor	2	same (nasal class marker н of the human plural)
+прийти		гьингъида	гьи(н)гъ=ида	come(an.pl)=cop(prf)	1	same
+прийти		гьингъалъал	гьи(н)гъ-а=лъа-л	come(an.pl)-prog=an.atr-an.pl	1	same; and the clitic =лъал is not in the clitic list
+прийти		гъвала	гъв-ала	come-cond	1	гъи has the stem гъв- (labialized) in the conditional; the dictionaries give no forms
+взять	ибхи (SA2012 ибх/и; AA2019 ибхи, псв -у)	ибхваб	и(б)хв-а-б	take(n)-pst.ptcp-n	3	class marker inside the stem (и-б-хв-), labialized stem; the dictionaries give ибхи without a class
+взять		ибху	и(б)х-у	take(n)-imp	1	same; imperative in -у
+взять	чи (not in the dictionaries)	чи	ч-и	take-inf	1	stem ч- (AV2024 i<CM>či 'bring' has a class infix; the corpus gloss is 'take')
+идти	маъи (в=аᴴъи AA2019), маи, маᴴи (AA2019, separate entries)	йама	й-а(м)-а	f-go(n)-imp	1	irregular imperative -ма (AV2024: wama, the imperative of 'go')
+идти		йаи	й-а-и	f-go-inf	1	stem without -ъ- (маи, маᴴи in AA2019 are separate entries); nasal vowel not written
+идти		йаида	й-а=ида	f-go=cop(prf)	1	same
+идти		йаихай	й-а-и-ха-й	f-go-is-inan.prs.ptcp-f	1	same
+идти		наэ	н-а-э	an.pl-go-hab	1	habitual -э after the stem а- (contraction); nasal class marker н-
+быть	букIи (б/укI/и)	букӏасси	б-укӏ-аcси	n-be-proh	1	prohibitive -асси instead of the regular -абасси

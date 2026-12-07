@@ -1,0 +1,97 @@
+form	analysis	expected	source
+игьи	игьи<V>><inf>	yes	AV2024 table 8
+игье	игьи<V>><hab>	yes	AV2024 table 8
+игьевчIи	игьи<V>><hab>><neg>	yes	AV2024 table 8
+игьу	игьи<V>><aor>	yes	AV2024 table 8
+игьу	игьи<V>><cvb>	yes	AV2024 table 8
+игьичIа	игьи<V>><is>><neg.aor>	yes	AV2024 table 8
+игьичIа	игьи<V>><is>><neg.cvb>	yes	AV2024 table 10
+игьата	игьи<V>><prog>	yes	AV2024 table 8
+игьичIада	игьи<V>><is>><neg.prog>	yes	AV2024 table 8
+игьикIаб	игьи<V>><is>><fut>><n>	yes	AV2024 table 8
+игьикIо	игьи<V>><is>><fut>><m>	yes	AV2024 2.5 (-k'o-(w))
+игьикIов	игьи<V>><is>><fut>><m>	yes	AV2024 2.5 (-k'o-(w))
+игьикIаб	игьи<V>><is>><fut>><m>	no	the masculine is -кIо(в)
+игьир	игьи<V>><is>><msd>	yes	AV2024 table 10
+игьилъаб	игьи<V>><is>><an.prs.ptcp>><n>	yes	AV2024 table 10
+игьихаб	игьи<V>><is>><inan.prs.ptcp>><n>	yes	AV2024 table 10
+игьихоб	игьи<V>><is>><inan.fut.ptcp>><n>	yes	AV2024 table 10
+игьаб	игьи<V>><pst.ptcp>><n>	yes	AV2024 table 10
+игьичIаб	игьи<V>><is>><neg.pst.ptcp>><n>	yes	AV2024 table 10
+игьихичIаб	игьи<V>><is>><inan>><is>><neg.prs.ptcp>><n>	yes	AV2024 table 10
+игьай	игьи<V>><caus>><inf>	yes	AV2024 3.6.7 (ih-a-j)
+игьо	игьи<V>><caus.aor>	yes	AV2024 2.5 (ih-o)
+игьо	игьи<V>><aor>	no	the aorist of игьи is игьу
+гьагъи	гьагъи<V>><inf>	yes	AV2024 table 8
+гьагъа	гьагъи<V>><aor>	yes	AV2024 table 8
+гьагъе	гьагъи<V>><hab>	yes	AV2024 table 8
+гьагъикIаб	гьагъи<V>><is>><fut>><n>	yes	AV2024 table 8
+гьагъабасси	гьагъи<V>><proh>	yes	AV2024 3.6.5.3 (haʁ-abasːi)
+хъварда	хъварди<V>><imp>	yes	AV2024 3.6.5.1
+хъвардабасси	хъварди<V>><proh>	yes	AV2024 3.6.5.1
+гъамда	гъамди<V>><imp>	yes	AV2024 3.6.5.1
+гъамдала	гъамди<V>><cond>	yes	AV2024 (30)
+маса	маси<V>><imp>	yes	AV2024 3.6.5.1
+икку	икки<V>><aor>	yes	corpus (give-aor)
+бижата	<n>>бижи<V>><prog>	yes	corpus (n-grow-prog)
+бижихаб	<n>>бижи<V>><is>><inan.prs.ptcp>><n>	yes	AV2024 (23)
+букку	<n>>букки<V>><aor>	yes	AV2024 (24)
+йиккала	<f>>букки<V>><cond>	yes	corpus (f-fall-cond)
+вукке	<m>>букки<V>><hab>	yes	AV2024 (33)
+букIи	<n>>букIи<V>><inf>	yes	SA2012
+йикIи	<f>>букIи<V>><inf>	yes	AV2024 2.5 (j-ik'-i)
+вукIи	<m>>букIи<V>><inf>	yes	SA2012
+рукIи	<an.pl>>букIи<V>><inf>	yes	SA2012
+букIа	<n>>букIи<V>><aor>	yes	AV2024 (22)
+рукIа	<an.pl>>букIи<V>><aor>	yes	corpus (an.pl-be-aor)
+рукIихал	<an.pl>>букIи<V>><is>><inan.prs.ptcp>><an.pl>	yes	corpus (an.pl-be-is-inan.prs.ptcp-an.pl)
+букIерхи	<n>>букIи<V>><simil>	yes	AV2024 (84)
+йикIа	<f>>букIи<V>><aor>	yes	AV2024 2.5 (u-i after й)
+йукIа	<f>>букIи<V>><aor>	no	AV2024 2.5 (u-i after й)
+бацIа	<n>>бацIи<V>><aor>	yes	corpus (n-reach-aor)
+вацIаруди	<m>>бацIи<V>><th>><temp>	yes	AV2024 (80)
+булIаруди	<n>>булIи<V>><th>><temp>	yes	corpus (n-finish-th-temp)
+бетаб	<n>>бети<V>><pst.ptcp>><n>	yes	corpus (n-leave-pst.ptcp-n)
+йети	<f>>бети<V>><inf>	yes	AV2024 (38)
+ваᴴъа	<m>>маъи<V>><aor>	yes	AV2024 2.5 (w-ãʔ-a)
+ванъа	<m>>маъи<V>><aor>	yes	AV2024 2.5 (w-ãʔ-a)
+маъа	<n>>маъи<V>><aor>	yes	AV2024 2.5 (m-aʔ-a)
+наъикIал	<an.pl>>маъи<V>><is>><fut>><an.pl>	yes	AV2024 (86)
+наъикIал	<an.pl>>маъи<V>><is>><fut>><m>	no	the future agrees with the prefix
+баᴴъа	<n>>маъи<V>><aor>	no	AV2024 2.5: м- in a nasal stem
+винсикIо	<m>>миси<V>><is>><fut>><m>	yes	AV2024 (35)
+мисичIала	<n>>миси<V>><is>><neg.cond>	yes	corpus (find-is-neg.cond)
+инкуй	инкуй<V>><inf>	yes	AV2024 2.5 (inku-j)
+инкуйчIа	инкуй<V>><is>><neg.cvb>	yes	AV2024 (21)
+бекъу	бекъуй<V>><aor>	yes	AA2019 (бекъуй: псв -у)
+щардамале	щарди<V>><caus>=<aux>><hab>	yes	corpus (spread-caus=aux-hab)
+гьибцIаймале	гьибцIи<V>><caus>><inf>=<aux>><hab>	yes	corpus (fill-caus-inf=aux-hab)
+анссаймалигье	ансси<V>><caus>><inf>=<aux>><hab>	yes	AV2024 (39)
+цIатайчIа	цIати<V>><caus>><is>><neg.cvb>	yes	corpus (burn-caus-is-neg.cvb)
+малълъу	малълъи<V>><aor>	yes	corpus (teach-aor)
+гьагъо	гьагъи<V>><caus.aor>	yes	SA2012 (ГЬАГЪ/АЙ: -о)
+игьир	игьи<V>><is>><msd>	yes	AV2024 table 10
+булIир	булIи<V>><is>><msd>	yes	AA2019 p. 531 (бу́лIи-р 'конец')
+гьингъвирди	гьингъви<V>><is>><msd>><erg>	yes	SA2012 p. 555 paradigm
+игьирди	игьи<V>><is>><msd>><erg>	yes	SA2012 p. 555 (гьингъвирди)
+игьирлъи	игьи<V>><is>><msd>><gen>	yes	SA2012 p. 555 (гьингъвирлъи)
+игьири	игьи<V>><is>><msd>><dat>	yes	SA2012 p. 555 (гьингъвири(й))
+игьирий	игьи<V>><is>><msd>><dat>	yes	SA2012 p. 555 (гьингъвири(й))
+кIвахIалирчIуку	кIвахIали<V>><is>><msd>><cont>><el>	yes	corpus (be_lazy-is-msd-cont-el)
+булIайр	булIи<V>><caus>><is>><msd>	yes	AA2019 p. 531 (булIа́й - бу́лIайр)
+мицIцIар	мицIцIи<V>><caus>><msd>	yes	corpus (become_tasty-caus-msd)
+велIир	<m>>белIи<V>><is>><msd>	yes	SA2012 p. 554 (велIир I, йелIир II)
+йелIир	<f>>белIи<V>><is>><msd>	yes	SA2012 p. 554
+хадовщуй	хади<V>><pst.ptcp>><m.obl>><dat>	yes	corpus (ask-cvb-m.obl-dat)
+игьабщуди	игьи<V>><pst.ptcp>><m.obl>><erg>	no	the m oblique stem is -о(в)щу- (SA2012 кIвахIаллъовщуди)
+масихалуй	маси<V>><is>><inan.prs.ptcp>><an.pl>><pl.obl>><dat>	yes	SA2012 (масихалуй)
+игьихалълъиди	игьи<V>><is>><inan.prs.ptcp>><nm.obl>><erg>	yes	constructed by analogy with the adjectives (not attested)
+мисибе	<n>>миси<V>><opt>	yes	corpus (find-opt); AV2024 3.6.5.2
+буккабу	<n>>букки<V>><opt>	yes	corpus (n-turn_out_to_be-opt); AV2024 3.6.5.2
+игьабу	игьи<V>><opt>	yes	AV2024 3.6.5.2: both suffixes with any stem (SA2012 p. 556)
+икка	икки<V>><imp>	yes	corpus (give-imp)
+миса	<n>>миси<V>><aor>	yes	corpus (find-aor)
+рулӏу	<an.pl>>булIи<V>><aor>	yes	corpus (an.pl-finish-aor)
+вулӏи	<m>>булIи<V>><imp>	yes	corpus (m-finish-imp)
+анхва	анхуй<V>><cvb>	yes	corpus (boil-cvb)
+идо	иди<V>><caus.aor>	yes	corpus (love-caus.aor)

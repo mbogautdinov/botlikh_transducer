@@ -3,6 +3,8 @@
 #   make            the three analyzers (bot_analyzer, bot_noclitics_analyzer, bot_allclitics_analyzer) as .hfstol
 #   make test       the tests of the folder tests/
 #   make lexicons   the generated lexicons (*_lexicon.lexd) again, from the dictionary and the hand-written tables
+#   make cg3        check and compile the CG3 grammar (cg3/botlikh.cg3b)
+#   make eval-cg3   metrics on the glossed corpus with and without CG3 (evaluation/cg3_*.tsv)
 #   make clean      remove the compiled files
 #
 # A module can be built alone, for example: make bot_nouns_analyzer.hfstol
@@ -11,9 +13,9 @@ SHELL := /bin/bash
 .SHELLFLAGS := -o pipefail -c
 .DELETE_ON_ERROR:
 .SECONDARY:
-.PHONY: all test lexicons clean
+.PHONY: all test lexicons clean cg3 eval-cg3
 
-all: bot_analyzer.hfstol bot_noclitics_analyzer.hfstol bot_allclitics_analyzer.hfstol
+all: bot_analyzer.hfstol bot_noclitics_analyzer.hfstol bot_allclitics_analyzer.hfstol cg3/botlikh.cg3b
 
 # ---------------------------------------------------------------------------
 # General rules
@@ -29,6 +31,10 @@ all: bot_analyzer.hfstol bot_noclitics_analyzer.hfstol bot_allclitics_analyzer.h
 
 # two-level rules of a module
 %_twol.hfst: %.twol
+	hfst-twolc -q $< -o $@
+
+# р > л before the clitic =ла (optional), on the border of the word and the clitics
+clitic_rl_twol.hfst: clitic_rl.twol
 	hfst-twolc -q $< -o $@
 
 # the hyphen of the lexical side (reduplication, compounds) is removed from the surface form
@@ -53,6 +59,11 @@ bot_adjectives_generator.hfst: adjectives/adjectives_formation.lexd adjectives/a
 bot_nouns_generator.hfst: nouns/nouns_formation.lexd nouns/nouns_lexicon.lexd nouns/nouns_twol.hfst remove_hyphen.hfst
 	cat nouns/nouns_formation.lexd nouns/nouns_lexicon.lexd | lexd | hfst-txt2fst \
 	| hfst-compose-intersect -1 - -2 nouns/nouns_twol.hfst \
+	| hfst-compose-intersect -1 - -2 remove_hyphen.hfst | hfst-minimize -o $@
+
+bot_verbs_generator.hfst: verbs/verbs_formation.lexd verbs/verbs_lexicon.lexd verbs/verbs_twol.hfst remove_hyphen.hfst
+	cat verbs/verbs_formation.lexd verbs/verbs_lexicon.lexd | lexd | hfst-txt2fst \
+	| hfst-compose-intersect -1 - -2 verbs/verbs_twol.hfst \
 	| hfst-compose-intersect -1 - -2 remove_hyphen.hfst | hfst-minimize -o $@
 
 # pronouns: a closed class, the stems are written in the same file as the patterns
@@ -147,15 +158,21 @@ bot_cop_da.hfst: invariables/copula_da.lexd
 # All versions analyse a clitic that is written as a separate word.
 # ---------------------------------------------------------------------------
 
-bot_words.hfst: bot_numerals_generator.hfst bot_invariables_words.hfst bot_adjectives_generator.hfst bot_pronouns_words.hfst bot_nouns_generator.hfst
+bot_words.hfst: bot_numerals_generator.hfst bot_invariables_words.hfst bot_adjectives_generator.hfst bot_pronouns_words.hfst bot_nouns_generator.hfst bot_verbs_generator.hfst
 	hfst-union bot_numerals_generator.hfst bot_invariables_words.hfst | hfst-union -1 - -2 bot_adjectives_generator.hfst \
-	| hfst-union -1 - -2 bot_pronouns_words.hfst | hfst-union -1 - -2 bot_nouns_generator.hfst | hfst-minimize -o $@
+	| hfst-union -1 - -2 bot_pronouns_words.hfst | hfst-union -1 - -2 bot_nouns_generator.hfst \
+	| hfst-union -1 - -2 bot_verbs_generator.hfst | hfst-minimize -o $@
 
 bot_noclitics_generator.hfst: bot_words.hfst bot_clitics_isolated.hfst
 	hfst-union $^ | hfst-minimize -o $@
 
-bot_allclitics_hosts.hfst: bot_words.hfst bot_clitics_generator.hfst bot_pronouns_bare_lex.hfst bot_clitics1_generator.hfst
-	hfst-concatenate bot_words.hfst bot_clitics_generator.hfst -o bot_allclitics_a.tmp
+# {CB} marks the border of the word and its clitics for clitic_rl.twol (р > л before =ла), then it is removed
+clitic_border.hfst:
+	echo '0:"{CB}"' | hfst-regexp2fst -o $@
+
+bot_allclitics_hosts.hfst: bot_words.hfst bot_clitics_generator.hfst bot_pronouns_bare_lex.hfst bot_clitics1_generator.hfst clitic_border.hfst clitic_rl_twol.hfst
+	hfst-concatenate bot_words.hfst clitic_border.hfst | hfst-concatenate -1 - -2 bot_clitics_generator.hfst \
+	| hfst-compose-intersect -1 - -2 clitic_rl_twol.hfst -o bot_allclitics_a.tmp
 	hfst-concatenate bot_pronouns_bare_lex.hfst bot_clitics1_generator.hfst -o bot_allclitics_b.tmp
 	hfst-union bot_allclitics_a.tmp bot_allclitics_b.tmp | hfst-minimize -o $@
 	rm -f bot_allclitics_a.tmp bot_allclitics_b.tmp
@@ -166,8 +183,9 @@ bot_allclitics_generator.hfst: bot_allclitics_hosts.hfst bot_allclitics_hosts_co
 bot_hosts.hfst: bot_invariables_generator.hfst bot_pronouns_generator.hfst
 	hfst-union $^ | hfst-minimize -o $@
 
-bot_generator.hfst: bot_numerals_generator.hfst bot_adjectives_generator.hfst bot_nouns_generator.hfst bot_hosts.hfst bot_hosts_cop.hfst bot_clitics_isolated.hfst
+bot_generator.hfst: bot_numerals_generator.hfst bot_adjectives_generator.hfst bot_nouns_generator.hfst bot_verbs_generator.hfst bot_hosts.hfst bot_hosts_cop.hfst bot_clitics_isolated.hfst
 	hfst-union bot_numerals_generator.hfst bot_adjectives_generator.hfst | hfst-union -1 - -2 bot_nouns_generator.hfst \
+	| hfst-union -1 - -2 bot_verbs_generator.hfst \
 	| hfst-union -1 - -2 bot_hosts.hfst | hfst-union -1 - -2 bot_hosts_cop.hfst | hfst-union -1 - -2 bot_clitics_isolated.hfst | hfst-minimize -o $@
 
 # ---------------------------------------------------------------------------
@@ -182,9 +200,24 @@ lexicons:
 	python3 scripts/build_invariables.py
 	python3 scripts/build_adjectives.py
 	python3 scripts/build_nouns.py
+	python3 scripts/parse_verbs.py
+	python3 scripts/build_verbs.py
 
-test: bot_allclitics_analyzer.hfstol
+test: bot_allclitics_analyzer.hfstol cg3/botlikh.cg3b
 	python3 tests/run_tests.py --fst bot_allclitics_analyzer.hfstol
+	vislcg3 -g cg3/botlikh.cg3b < tests/cg3_input.txt | diff - tests/cg3_expected.txt && echo "cg3: all checks passed"
+
+# ---------------------------------------------------------------------------
+# Constraint grammar (disambiguation)
+# ---------------------------------------------------------------------------
+
+cg3/botlikh.cg3b: cg3/botlikh.cg3
+	cg-comp $< $@
+
+cg3: cg3/botlikh.cg3b
+
+eval-cg3: bot_allclitics_analyzer.hfstol cg3/botlikh.cg3b
+	python3 scripts/evaluate_cg.py --grammar cg3/botlikh.cg3b
 
 clean:
-	rm -f *.hfst *.hfstol *.tmp */*_twol.hfst
+	rm -f *.hfst *.hfstol *.tmp */*_twol.hfst cg3/*.cg3b

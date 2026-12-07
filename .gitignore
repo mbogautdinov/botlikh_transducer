@@ -1,0 +1,16 @@
+# compiled transducers
+*.hfst
+*.hfstol
+*.tmp
+
+# tables made by scripts/split_by_pos.py
+data/pos_dicts/
+
+# results of the evaluation notebooks
+eval_output/
+eval_output.zip
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
