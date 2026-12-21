@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Botlikh morphological transducer"
+abstract: >-
+  A finite-state morphological analyzer and generator for Botlikh
+  (Andic, Nakh-Daghestanian), written in lexd and twol and compiled with
+  HFST, with a disambiguation grammar in VISL CG3. It covers nouns, verbs,
+  adjectives, numerals, pronouns, invariable words and clitics.
+authors:
+  - family-names: Bogautdinov
+    given-names: Marat
+    affiliation: "HSE University"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+version: 1.0.0
+date-released: "2026-12-21"
+license: MIT
+repository-code: "https://github.com/mbogautdinov/botlikh_transducer"
+keywords:
+  - Botlikh
+  - Andic languages
+  - Nakh-Daghestanian languages
+  - morphological analysis
+  - finite-state transducer
+  - lexd
+  - twol
+  - HFST
+  - Constraint Grammar
