@@ -1,5 +1,7 @@
 # Botlikh morphological transducer
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25494069.svg)](https://doi.org/10.5281/zenodo.25494069)
+
 A finite-state morphological analyzer and generator for Botlikh (Andic, Nakh-Daghestanian), written in
 [lexd](https://github.com/apertium/lexd) and twol and compiled with [HFST](https://hfst.github.io/), with a
 disambiguation grammar in [VISL CG3](https://visl.sdu.dk/cg3.html).
@@ -297,6 +299,14 @@ Colab: they show all tables and figures without running anything.
 
 The corpus data and the texts belong to their authors and are included here only to make the evaluation
 reproducible.
+
+## Citation
+
+If you use the transducer, please cite it:
+
+> Bogautdinov, M. (2026). *Botlikh morphological transducer* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.25494069
+
+The metadata are also in `CITATION.cff` (the button “Cite this repository” on GitHub).
 
 ## Licence
 
